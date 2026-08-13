@@ -1,0 +1,14 @@
+services:
+  api:
+    build:
+      target: builder
+    ports:
+      - "${API_SERVER_PORT}:${API_SERVER_PORT}"
+    command: npm run dev
+    develop:
+      watch:
+        - action: sync
+          path: ./src
+          target: /app/src
+        - action: rebuild
+          path: package.json

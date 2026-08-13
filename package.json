@@ -1,0 +1,21 @@
+{
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx watch src/server.ts",
+    "docker:build": "docker compose build",
+    "docker:build:prod": "docker compose -f docker-compose.yml build",
+    "docker:start:dev": "npm run docker:build && docker compose up --watch",
+    "docker:stop:dev": "docker compose down",
+    "docker:start:prod": "npm run docker:build:prod && docker compose -f docker-compose.yml up -d",
+    "docker:stop:prod": "docker compose -f docker-compose.yml down"
+  },
+  "dependencies": {
+    "fastify": "^5.11.3"
+  },
+  "devDependencies": {
+    "@types/node": "^26.2.0",
+    "tsx": "^4.23.12",
+    "typescript": "^7.0.2"
+  }
+}
