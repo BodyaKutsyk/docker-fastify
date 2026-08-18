@@ -2,7 +2,7 @@ services:
   api:
     build:
       context: .
-    image: my_api_image
+    image: my_api_image_prod
     depends_on:
       db:
         condition: service_healthy

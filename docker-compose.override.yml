@@ -1,5 +1,6 @@
 services:
   api:
+    image: my_api_image_dev
     build:
       target: builder
     ports:
